@@ -18,6 +18,7 @@ const { kind, value } = Astro.props;
       localStorage.setItem('jogae:invite', JSON.stringify({ kind: kind, value: value, at: Date.now() }));
     } catch (e) {}
     if (window.plausible) window.plausible('invite_view', { props: { kind: kind } });
+    if (window.va) window.va('event', { name: 'invite_view', data: { kind: kind } });
 
     var note = document.getElementById('copy-note');
     document.addEventListener('click', function (event) {

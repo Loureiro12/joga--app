@@ -63,9 +63,13 @@ Os dois têm de responder `200`, `content-type: application/json`, **sem redirec
 
 `PUBLIC_APP_STORE_URL` e `PUBLIC_PLAY_STORE_URL` com os links das fichas. Os botões deixam de dizer "Em breve". Troque também os botões desenhados pelos **selos oficiais** da Apple e do Google, que têm regras de uso próprias.
 
-## 5. Analytics (opcional)
+## 5. Analytics
 
-`PUBLIC_PLAUSIBLE_DOMAIN` = `jogaeapp.com.br` liga o Plausible (sem cookies, sem banner). Eventos já instrumentados: `download_click`, `invite_view`, `faq_open`, `premium_cta`. Sem a variável, o site não carrega nenhum script de terceiros.
+**Vercel Web Analytics** já vem ligado no código (`webAnalytics` do adaptador, em `astro.config.mjs`): sem cookies, sem banner, script servido pelo próprio domínio em `/_vercel/insights/script.js`. Falta só ativar no painel: Vercel → projeto → **Analytics → Enable**, e fazer um redeploy. Fora da Vercel (local, Fly) o script não entra.
+
+Eventos já instrumentados: `download_click`, `invite_view`, `faq_open`, `premium_cta`. Eles vão para a Vercel também, mas a aba **Events** só aparece no plano Pro; no Hobby ficam só as visitas.
+
+**Plausible** (opcional, em paralelo): `PUBLIC_PLAUSIBLE_DOMAIN` = `jogaeapp.com.br` liga o script dele com os mesmos eventos. Sem a variável, ele não carrega.
 
 ## Pendências antes de divulgar
 

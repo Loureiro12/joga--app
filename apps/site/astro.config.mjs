@@ -13,7 +13,9 @@ export default defineConfig({
   // para o preview do WhatsApp) e os arquivos .well-known (precisam de Content-Type exato).
   output: 'static',
   // Na Vercel usa o adaptador dela; em qualquer outro lugar (local, Fly, VPS) vira um servidor Node.
-  adapter: process.env.VERCEL ? vercel() : node({ mode: 'standalone' }),
+  // Web Analytics da Vercel: sem cookies, script servido pelo próprio domínio (/_vercel/insights).
+  // Só existe no build da Vercel — fora dela o site continua sem script de medição nenhum.
+  adapter: process.env.VERCEL ? vercel({ webAnalytics: { enabled: true } }) : node({ mode: 'standalone' }),
   trailingSlash: 'never',
   server: { port: 4321 },
   devToolbar: { enabled: false },

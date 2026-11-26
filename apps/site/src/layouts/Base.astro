@@ -88,10 +88,12 @@ const year = new Date().getFullYear();
     </div>
 
     <script is:inline>
-      // Analytics sem cookies (só se o Plausible estiver configurado): cliques nas lojas, FAQ e CTA do Premium.
+      // Analytics sem cookies: cliques nas lojas, FAQ e CTA do Premium. Vai para o Plausible (se
+      // configurado) e para o Web Analytics da Vercel (só no deploy da Vercel; eventos exigem plano Pro).
       (function () {
         var track = function (name, props) {
           if (window.plausible) window.plausible(name, { props: props });
+          if (window.va) window.va('event', { name: name, data: props });
         };
         document.addEventListener('click', function (event) {
           var target = event.target instanceof Element ? event.target.closest('[data-store-link],[data-premium-cta]') : null;
